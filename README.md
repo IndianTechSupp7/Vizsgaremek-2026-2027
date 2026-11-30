@@ -1,4 +1,4 @@
-# 🚜 WingardiumTrakiosa – Mezőgazdasági Drón- és Munkagép-követő Rendszer
+# 🪄🚜 WingardiumTrakiosa – Mezőgazdasági Drón- és Munkagép-követő Rendszer
 
 Egy modern, valós idejű webalkalmazás mezőgazdasági drónok (permetező, térképező drónok) és egyéb szántóföldi munkagépek (traktorok, kombájnok) vezérlésére, telemetriai adatainak gyűjtésére és GPS-alapú lekövetésére.
 
