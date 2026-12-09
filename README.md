@@ -1,6 +1,4 @@
-Vasas Vencel Dániel
-Szommer Dávid Zétény
-Kajdel Bence Ádám
+
 
 # 🪄 Wingardium Trakiosa – Mezőgazdasági Drón- és Munkagép-követő Rendszer
 
@@ -18,6 +16,7 @@ A **Wingardium Trakiosa** egy modern, valós idejű webalkalmazás mezőgazdasá
 * [Adatbázis séma és ER modell (MySQL)](#-adatbázis-séma-és-er-modell-mysql)
 * [Mappastruktúra](#-mappastruktúra)
 * [Közreműködés](#-közreműködés)
+* [Készítők](#-készítők)
 
 ## ✨ Főbb funkciók
 
@@ -213,5 +212,12 @@ erDiagram
 3. *Commit*-old a változtatásaidat (`git commit -m 'Új bűbáj hozzáadása'`).
 4. *Push*-old a branch-et (`git push origin feature/UjVarazsige`).
 5. Nyiss egy *Pull Request*-et.
+
+## Készítők
+Vasas Vencel Dániel,
+Szommer Dávid Zétény,
+Kajdel Bence Ádám
+
+
 
 *Készült ❤️-tel és egy csipet varázslattal a modern precíziós mezőgazdaságért.*
