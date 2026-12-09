@@ -213,7 +213,7 @@ erDiagram
 4. *Push*-old a branch-et (`git push origin feature/UjVarazsige`).
 5. Nyiss egy *Pull Request*-et.
 
-## Készítők
+## 👥 Készítők
 Vasas Vencel Dániel,
 Szommer Dávid Zétény,
 Kajdel Bence Ádám
