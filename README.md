@@ -1,28 +1,27 @@
-# 🪄🚜 WingardiumTrakiosa – Mezőgazdasági Drón- és Munkagép-követő Rendszer
+# 🪄 Wingardium Trakiosa – Mezőgazdasági Drón- és Munkagép-követő Rendszer
 
-Egy modern, valós idejű webalkalmazás mezőgazdasági drónok (permetező, térképező drónok) és egyéb szántóföldi munkagépek (traktorok, kombájnok) vezérlésére, telemetriai adatainak gyűjtésére és GPS-alapú lekövetésére.
+> *"Ünnepélyesen esküszöm, hogy rosszban sántikálok... vagy csak pontosan lepermetezem a kukoricást."*
+
+A **Wingardium Trakiosa** egy modern, valós idejű webalkalmazás mezőgazdasági drónok (permetező, térképező drónok) és egyéb szántóföldi munkagépek (traktorok, kombájnok) varázslatosan egyszerű vezérlésére, telemetriai adatainak gyűjtésére és GPS-alapú lekövetésére.
 
 ## 📋 Tartalomjegyzék
-- [Főbb funkciók](#-főbb-funkciók)
-- [Technológiai Stack](#-technológiai-stack)
-- [Előfeltételek](#-előfeltételek)
-- [Telepítés és indítás](#-telepítés-és-indítás)
-- [Környezeti változók (.env)](#-környezeti-változók-env)
-- [Adatbázis séma (MySQL)](#-adatbázis-séma-mysql)
-- [Mappastruktúra](#-mappastruktúra)
-- [Közreműködés](#-közreműködés)
 
----
+* [Főbb funkciók](#-főbb-funkciók)
+* [Technológiai Stack](#-technológiai-stack)
+* [Előfeltételek](#-előfeltételek)
+* [Telepítés és indítás](#-telepítés-és-indítás)
+* [Környezeti változók (.env)](#-környezeti-változók-env)
+* [Adatbázis séma és ER modell (MySQL)](#-adatbázis-séma-és-er-modell-mysql)
+* [Mappastruktúra](#-mappastruktúra)
+* [Közreműködés](#-közreműködés)
 
 ## ✨ Főbb funkciók
 
-* **Valós idejű GPS követés:** Interaktív térképes nézet az összes aktív drón és munkagép pontos pozíciójáról, sebességéről és haladási irányáról.
+* **Tekergők Térképe (Valós idejű GPS követés):** Interaktív térképes nézet az összes aktív drón és munkagép pontos pozíciójáról, sebességéről és haladási irányáról.
 * **Drón vezérlés és útvonaltervezés:** Permetezési és felmérési repülési útvonalak (waypointok) kijelölése, indítása és vészhelyzeti visszahívása (RTH - Return to Home).
 * **Telemetria és szenzoradatok:** Élő adatok megjelenítése (akkumulátor töltöttség, üzemanyagszint, permetlé-tartály telítettség, szélsebesség, hőmérséklet).
 * **Munkagép-flotta menedzsment:** Gépek karbantartási naplója, üzemóra-nyilvántartás és gépkezelők hozzárendelése.
 * **Történeti adatok és riportok:** Korábbi munkavégzések (lepermetezett területek, megtett útvonalak) visszajátszása és exportálása.
-
----
 
 ## 🛠 Technológiai Stack
 
@@ -33,16 +32,13 @@ Egy modern, valós idejű webalkalmazás mezőgazdasági drónok (permetező, t�
 * **Stílusozás:** Tailwind CSS
 * **Térképkezelés:** Leaflet / Mapbox GL JS *(opcionális)*
 
----
-
 ## ⚙️ Előfeltételek
 
 A projekt futtatásához az alábbi eszközök telepítése szükséges a gépedre:
+
 * [Node.js](https://nodejs.org/) (v18.17.0 vagy újabb ajánlott)
 * [MySQL Server](https://dev.mysql.com/downloads/) (v8.0 vagy újabb)
 * `npm`, `yarn` vagy `pnpm` csomagkezelő
-
----
 
 ## 🚀 Telepítés és indítás
 
@@ -50,8 +46,8 @@ Kövesd az alábbi lépéseket a projekt helyi környezetben történő elindít
 
 1. **Repository klónozása:**
    ```bash
-   git clone https://github.com/felhasznaloneved/agro-fleet-control.git
-   cd agro-fleet-control
+   git clone https://github.com/felhasznaloneved/wingardium-trakiosa.git
+   cd wingardium-trakiosa
    ```
 
 2. **Függőségek telepítése:**
@@ -77,9 +73,7 @@ Kövesd az alábbi lépéseket a projekt helyi környezetben történő elindít
    ```bash
    npm run dev
    ```
-   A alkalmazás elérhetővé válik a [http://localhost:3000](http://localhost:3000) címen.
-
----
+   Az alkalmazás elérhetővé válik a <http://localhost:3000> címen.
 
 ## 🔐 Környezeti változók (.env)
 
@@ -87,7 +81,7 @@ Hozd létre a `.env` fájlt a projekt gyökérkönyvtárában az alábbi tartalo
 
 ```env
 # MySQL Adatbázis kapcsolat
-DATABASE_URL="mysql://FELHASZNALONEV:JELSZO@localhost:3306/agro_fleet_db"
+DATABASE_URL="mysql://FELHASZNALONEV:JELSZO@localhost:3306/wingardium_trakiosa_db"
 
 # Alkalmazás beállítások
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
@@ -100,17 +94,95 @@ NEXTAUTH_SECRET="nagyon_titkos_generalt_kulcs"
 NEXTAUTH_URL="http://localhost:3000"
 ```
 
----
+## 🗄️ Adatbázis séma és ER modell (MySQL)
 
-## 🗄️ Adatbázis séma (MySQL)
+A rendszer **7 fő táblára** épül, amelyek lefedik a felhasználókat, a gépparkot, a földterületeket, a küldetéseket, az élő telemetriát, a karbantartásokat és a riasztásokat.
 
-A rendszer főbb táblái a MySQL adatbázisban:
-* `users`: Rendszeradminisztrátorok és gépkezelők adatai.
-* `vehicles`: Drónok és munkagépek törzsadatai (típus, azonosító, státusz, kapacitás).
-* `telemetry_logs`: Időbélyeggel ellátott GPS koordináták, sebesség, akkumulátor/üzemanyag állapot.
-* `missions`: Kiosztott feladatok, permetezési tervek és azok állapota (tervezett, folyamatban, befejezett).
+### Vizuális ER Diagram (Mermaid)
 
----
+```mermaid
+erDiagram
+    USERS ||--o{ MISSIONS : "irányít / létrehoz"
+    USERS ||--o{ MAINTENANCE_LOGS : "rögzít"
+    FIELDS ||--o{ MISSIONS : "területén zajlik"
+    VEHICLES ||--o{ MISSIONS : "végrehajt"
+    VEHICLES ||--o{ TELEMETRY_LOGS : "küld"
+    VEHICLES ||--o{ MAINTENANCE_LOGS : "átesik rajta"
+    VEHICLES ||--o{ ALERTS : "generál"
+    MISSIONS ||--o{ TELEMETRY_LOGS : "rögzít alatta"
+
+    USERS {
+        int id PK
+        string name
+        string email
+        string role
+        datetime created_at
+    }
+    FIELDS {
+        int id PK
+        string name
+        float area_hectares
+        string crop_type
+        json boundary_coords
+    }
+    VEHICLES {
+        int id PK
+        string name
+        string type
+        string serial_number
+        string status
+        float max_capacity
+    }
+    MISSIONS {
+        int id PK
+        int user_id FK
+        int vehicle_id FK
+        int field_id FK
+        string mission_type
+        string status
+        datetime started_at
+        datetime completed_at
+    }
+    TELEMETRY_LOGS {
+        bigint id PK
+        int vehicle_id FK
+        int mission_id FK
+        float latitude
+        float longitude
+        float altitude
+        float speed
+        float battery_or_fuel
+        datetime recorded_at
+    }
+    MAINTENANCE_LOGS {
+        int id PK
+        int vehicle_id FK
+        int performed_by FK
+        string description
+        float cost
+        datetime service_date
+    }
+    ALERTS {
+        int id PK
+        int vehicle_id FK
+        string severity
+        string message
+        boolean is_resolved
+        datetime created_at
+    }
+```
+
+### Táblák és kapcsolatok összefoglaló táblázata
+
+| Tábla neve | Leírás | Elsődleges kulcs (PK) | Idegen kulcsok (FK) | Kapcsolatok (Relációk) |
+| :--- | :--- | :--- | :--- | :--- |
+| **`users`** | Rendszeradminisztrátorok és gépkezelők adatai | `id` | – | **1:N** kapcsolat a `missions` és `maintenance_logs` táblákkal (egy felhasználó több küldetést és szervizt kezelhet). |
+| **`fields`** | Szántóföldek, parcellák térképes határai és növénykultúrái | `id` | – | **1:N** kapcsolat a `missions` táblával (egy földterületen több munkavégzés is történhet). |
+| **`vehicles`** | Drónok és mezőgazdasági munkagépek törzsadatai | `id` | – | **1:N** kapcsolat a `missions`, `telemetry_logs`, `maintenance_logs` és `alerts` táblákkal. |
+| **`missions`** | Kiosztott feladatok, permetezési és művelési tervek | `id` | `user_id` (`users.id`)<br>`vehicle_id` (`vehicles.id`)<br>`field_id` (`fields.id`) | **N:1** kapcsolat a felhasználóval, géppel és földterülettel; **1:N** kapcsolat a `telemetry_logs` táblával. |
+| **`telemetry_logs`** | Valós idejű GPS koordináták, sebesség, töltöttség | `id` | `vehicle_id` (`vehicles.id`)<br>`mission_id` (`missions.id`, *opcionális*) | **N:1** kapcsolat a `vehicles` és `missions` táblákkal (egy gép másodpercenként több adatpontot küld). |
+| **`maintenance_logs`** | Gépek szerviztörténete, alkatrészcserék, üzemórák | `id` | `vehicle_id` (`vehicles.id`)<br>`performed_by` (`users.id`) | **N:1** kapcsolat a `vehicles` és a szervizt rögzítő `users` táblával. |
+| **`alerts`** | Rendszerriasztások (pl. alacsony akku, szélvihar, hiba) | `id` | `vehicle_id` (`vehicles.id`) | **N:1** kapcsolat a `vehicles` táblával (minden riasztás egy adott géphez tartozik). |
 
 ## 📁 Mappastruktúra
 
@@ -130,15 +202,12 @@ A rendszer főbb táblái a MySQL adatbázisban:
 └── package.json          # Projekt függőségek és szkriptek
 ```
 
----
-
 ## 🤝 Közreműködés
 
 1. Készíts egy *Fork*-ot a projektről.
-2. Hozz létre egy új *Feature Branch*-et (`git checkout -b feature/UjFunkcio`).
-3. *Commit*-old a változtatásaidat (`git commit -m 'Új funkció hozzáadása'`).
-4. *Push*-old a branch-et (`git push origin feature/UjFunkcio`).
+2. Hozz létre egy új *Feature Branch*-et (`git checkout -b feature/UjVarazsige`).
+3. *Commit*-old a változtatásaidat (`git commit -m 'Új bűbáj hozzáadása'`).
+4. *Push*-old a branch-et (`git push origin feature/UjVarazsige`).
 5. Nyiss egy *Pull Request*-et.
 
----
-*Készült ❤️-tel a modern precíziós mezőgazdaságért.*
+*Készült ❤️-tel és egy csipet varázslattal a modern precíziós mezőgazdaságért.*
