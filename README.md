@@ -1,3 +1,6 @@
+Vasas Vencel Dániel
+Szommer Dávid Zétény
+
 # 🪄 Wingardium Trakiosa – Mezőgazdasági Drón- és Munkagép-követő Rendszer
 
 > *"Ünnepélyesen esküszöm, hogy rosszban sántikálok... vagy csak pontosan lepermetezem a kukoricást."*
