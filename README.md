@@ -1,5 +1,6 @@
 Vasas Vencel Dániel
 Szommer Dávid Zétény
+Kajdel Bence Ádám
 
 # 🪄 Wingardium Trakiosa – Mezőgazdasági Drón- és Munkagép-követő Rendszer
 
